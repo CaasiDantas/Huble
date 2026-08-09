@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { Trash2 } from "lucide-react";
+import { supabase } from "../../lib/supabase";
 
 export default function Estoque({ empresaId, onUpdate }) {
   const [produtos, setProdutos] = useState([]);
@@ -183,7 +184,7 @@ export default function Estoque({ empresaId, onUpdate }) {
                     <div style={{display:"flex",gap:"0.5rem",flexWrap:"wrap"}}>
                       <button className="btn-action edit" onClick={()=>openEdit(p)}>Editar</button>
                       <button className="btn-action edit"
-                        style={{background:"var(--yellow-bg)",color:"var(--yellow)",borderColor:"#fde68a"}}
+                        style={{background:"var(--yellow-bg)",color:"var(--yellow)",borderColor:"#fcd34d"}}
                         onClick={()=>{setShowBaixa(p);setQtdBaixa(1);}}>
                         Dar baixa
                       </button>
@@ -240,7 +241,7 @@ export default function Estoque({ empresaId, onUpdate }) {
                 onChange={e=>setQtdBaixa(parseInt(e.target.value)||1)} />
             </div>
             {qtdBaixa > 0 && qtdBaixa <= showBaixa.quantidade && (
-              <div style={{background:"var(--yellow-bg)",border:"1px solid #fde68a",borderRadius:"var(--radius-sm)",padding:"0.875rem 1rem",fontSize:"0.835rem",display:"flex",flexDirection:"column",gap:"0.35rem"}}>
+              <div style={{background:"var(--yellow-bg)",border:"1px solid #fcd34d",borderRadius:"var(--radius-sm)",padding:"0.875rem 1rem",fontSize:"0.835rem",display:"flex",flexDirection:"column",gap:"0.35rem"}}>
                 <div style={{display:"flex",justifyContent:"space-between"}}>
                   <span style={{color:"var(--yellow)"}}>Valor da baixa</span>
                   <strong style={{color:"var(--yellow)"}}>R$ {(qtdBaixa * parseFloat(showBaixa.preco)).toFixed(2)}</strong>
@@ -267,7 +268,14 @@ export default function Estoque({ empresaId, onUpdate }) {
         <div className="modal-overlay" onClick={()=>setShowConfirmDelete(null)}>
           <div className="modal" onClick={e=>e.stopPropagation()} style={{maxWidth:400}}>
             <div style={{textAlign:"center",padding:"0.5rem 0"}}>
-              <div style={{fontSize:"2rem",marginBottom:"0.75rem"}}>🗑️</div>
+              <div style={{
+                width:48, height:48, borderRadius:"50%",
+                background:"var(--red-bg)", color:"var(--red)",
+                display:"flex", alignItems:"center", justifyContent:"center",
+                margin:"0 auto 0.75rem",
+              }}>
+                <Trash2 size={22} strokeWidth={2.2} />
+              </div>
               <h3 className="modal-title" style={{textAlign:"center",marginBottom:"0.5rem"}}>Remover produto?</h3>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem",lineHeight:1.6}}>
                 Você está prestes a remover <strong style={{color:"var(--text)"}}>{showConfirmDelete.nome}</strong>. Esta ação não pode ser desfeita.
@@ -276,7 +284,7 @@ export default function Estoque({ empresaId, onUpdate }) {
             <div style={{display:"flex",gap:"0.75rem",marginTop:"0.5rem"}}>
               <button className="btn-secondary" onClick={()=>setShowConfirmDelete(null)} style={{flex:1}}>Cancelar</button>
               <button onClick={handleDelete}
-                style={{flex:1,background:"var(--red)",color:"white",border:"none",borderRadius:"var(--radius-sm)",padding:"0.625rem 1.25rem",fontFamily:"'Geist',sans-serif",fontSize:"0.875rem",fontWeight:500,cursor:"pointer"}}>
+                style={{flex:1,background:"var(--red)",color:"white",border:"none",borderRadius:"var(--radius-sm)",padding:"0.625rem 1.25rem",fontFamily:"var(--font-body)",fontSize:"0.875rem",fontWeight:500,cursor:"pointer"}}>
                 Sim, remover
               </button>
             </div>

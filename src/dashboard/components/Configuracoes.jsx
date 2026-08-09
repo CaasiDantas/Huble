@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { Building2 } from "lucide-react";
+import { supabase } from "../../lib/supabase";
 
 export default function Configuracoes({ empresaId }) {
   const [form, setForm] = useState({ nome:"", tipo:"", whatsapp:"", slug:"", logo_url:"" });
@@ -139,9 +140,9 @@ export default function Configuracoes({ empresaId }) {
                 border:"1.5px dashed var(--border)",
                 background:"var(--bg3)",
                 display:"flex", alignItems:"center", justifyContent:"center",
-                color:"var(--text-muted)", fontSize:"1.75rem", flexShrink:0,
+                color:"var(--text-faint)", flexShrink:0,
               }}>
-                🏢
+                <Building2 size={30} strokeWidth={1.6} />
               </div>
             )}
             <div style={{flex:1}}>
@@ -221,7 +222,7 @@ export default function Configuracoes({ empresaId }) {
 
         {sucesso && (
           <div style={{
-            background:"var(--green-bg)", border:"1px solid #bbf7d0",
+            background:"var(--green-bg)", border:"1px solid #a7f3d0",
             color:"var(--green)", borderRadius:"var(--radius-sm)",
             padding:"0.65rem 0.875rem", fontSize:"0.835rem", marginBottom:"0.5rem",
           }}>

@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
-export default function Auth() {
-  const [mode, setMode] = useState("login");
+export default function Auth({ initialMode = "login" }) {
+  const [mode, setMode] = useState(initialMode);
   const [form, setForm] = useState({ email: "", password: "", nome: "", tipo: "clinica" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -43,38 +45,41 @@ export default function Auth() {
       {/* Painel esquerdo */}
       <div className="auth-left">
         <div className="auth-left-top">
-          <div className="auth-left-logo" style={{background:"none",border:"none"}}>
-            <img src="/logo.png" alt="HUBLE" style={{width:36,height:36,objectFit:"contain",filter:"brightness(0) invert(1)"}} />
-          </div>
-          <span className="auth-left-name">HUBLE</span>
+          <Link to="/" className="auth-back-link">
+            <ArrowLeft size={14} /> Voltar ao site
+          </Link>
         </div>
         <div className="auth-left-center">
+          <div className="auth-left-brand">
+            <img src="/logo.png" alt="HUBLE" />
+            <span>HUBLE</span>
+          </div>
           <h2 className="auth-left-headline">
             Gestão simples<br />
             <em>para quem faz</em><br />
             acontecer.
           </h2>
           <p className="auth-left-desc">
-            Controle de estoque, agenda de clientes e relatórios financeiros — tudo em um só lugar, para clínicas, petshops e pequenos negócios.
+            Agenda, estoque, vendas e relatórios — tudo em um só lugar, para clínicas,
+            petshops, salões e pequenos negócios.
           </p>
+          <ul className="auth-left-list">
+            <li><Check size={14} /> Grátis durante o lançamento</li>
+            <li><Check size={14} /> Link de agendamento online</li>
+            <li><Check size={14} /> Pronto para usar em 1 minuto</li>
+          </ul>
         </div>
         <div className="auth-left-bottom">
-          <div className="auth-left-stats">
-            <div>
-              <div className="auth-stat-num">100%</div>
-              <div className="auth-stat-label">Online</div>
-            </div>
-            <div>
-              <div className="auth-stat-num">24h</div>
-              <div className="auth-stat-label">Disponível</div>
-            </div>
-          </div>
+          <p className="auth-left-foot">© {new Date().getFullYear()} Huble · Todos os direitos reservados</p>
         </div>
       </div>
 
       {/* Painel direito */}
       <div className="auth-right">
         <div className="auth-form-wrap">
+          <Link to="/" className="auth-back-link mobile-only">
+            <ArrowLeft size={14} /> Voltar ao site
+          </Link>
           <h1 className="auth-form-title">
             {mode === "login" ? "Boas-vindas de volta" : "Criar sua conta"}
           </h1>
@@ -114,7 +119,7 @@ export default function Auth() {
               </div>
               <div className="field">
                 <label>Tipo de negócio</label>
-                <select name="tipo" value={form.tipo} onChange={handleChange} style={{background:"#ffffff",color:"#1a1a18",borderColor:"#e4e4e0"}}>
+                <select name="tipo" value={form.tipo} onChange={handleChange}>
                   <option value="clinica">Clínica</option>
                   <option value="petshop">Petshop</option>
                   <option value="salao">Salão de beleza</option>
@@ -143,7 +148,11 @@ export default function Auth() {
             </form>
           )}
 
-          <p className="auth-footer-link">© 2025 HUBLE · Todos os direitos reservados</p>
+          <p className="auth-footer-link">
+            {mode === "login"
+              ? <>Ainda não tem conta? <button className="auth-switch" onClick={() => { setMode("register"); setError(""); setSuccess(""); }}>Criar conta</button></>
+              : <>Já tem conta? <button className="auth-switch" onClick={() => { setMode("login"); setError(""); setSuccess(""); }}>Entrar</button></>}
+          </p>
         </div>
       </div>
     </div>

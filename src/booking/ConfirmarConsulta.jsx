@@ -1,6 +1,22 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { AlertCircle, XCircle, CheckCircle2, CalendarCheck } from "lucide-react";
 import { supabase, chamarNotificacao } from "../lib/supabase";
+
+// Selo de status: círculo tonal + ícone SVG (nunca emoji).
+function StatusIcon({ icon, tone }) {
+  const Icon = icon;
+  return (
+    <div style={{
+      width: 56, height: 56, borderRadius: "50%",
+      background: `var(--${tone}-bg)`, color: `var(--${tone})`,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      margin: "0 auto 1rem",
+    }}>
+      <Icon size={26} strokeWidth={2.2} />
+    </div>
+  );
+}
 
 export default function ConfirmarConsulta() {
   const { token } = useParams();
@@ -53,7 +69,7 @@ export default function ConfirmarConsulta() {
 
           {etapa === "erro" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>😕</div>
+              <StatusIcon icon={AlertCircle} tone="red" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem"}}>Link inválido</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Este link de confirmação não é válido ou expirou.</p>
             </div>
@@ -61,7 +77,7 @@ export default function ConfirmarConsulta() {
 
           {etapa === "ja_confirmado" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>✅</div>
+              <StatusIcon icon={CheckCircle2} tone="green" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem"}}>Já confirmado!</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Este agendamento já foi confirmado anteriormente.</p>
             </div>
@@ -69,7 +85,7 @@ export default function ConfirmarConsulta() {
 
           {etapa === "cancelado" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>❌</div>
+              <StatusIcon icon={XCircle} tone="red" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem"}}>Agendamento cancelado</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Este agendamento foi cancelado e não pode ser confirmado.</p>
             </div>
@@ -78,7 +94,7 @@ export default function ConfirmarConsulta() {
           {etapa === "confirmar" && agendamento && (
             <div className="panel">
               <div style={{textAlign:"center",marginBottom:"1.5rem"}}>
-                <div style={{fontSize:"2rem",marginBottom:"0.75rem"}}>📅</div>
+                <StatusIcon icon={CalendarCheck} tone="blue" />
                 <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.4rem",letterSpacing:"-0.02em"}}>Confirmar agendamento</h2>
                 <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Clique em confirmar para aceitar este agendamento.</p>
               </div>
@@ -99,7 +115,7 @@ export default function ConfirmarConsulta() {
 
           {etapa === "confirmado" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>✅</div>
+              <StatusIcon icon={CheckCircle2} tone="green" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem",letterSpacing:"-0.02em"}}>Agendamento confirmado!</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.855rem",lineHeight:1.7}}>
                 O cliente <strong style={{color:"var(--text)"}}>{agendamento?.cliente_nome}</strong> foi notificado por email.

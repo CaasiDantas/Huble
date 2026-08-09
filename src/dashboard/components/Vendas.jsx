@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { supabase } from "../../lib/supabase";
 
 const FORMAS_PAGAMENTO = ["Dinheiro", "PIX", "Cartão de crédito", "Cartão de débito"];
 
@@ -146,7 +146,7 @@ export default function Vendas({ empresaId, agendamento = null, onClose = null, 
           <p style={{fontSize:"0.72rem",fontWeight:600,color:"var(--text-muted)",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:"0.5rem"}}>Cliente (opcional)</p>
           <input placeholder="Nome do cliente..." value={clienteNome}
             onChange={e=>setClienteNome(e.target.value)}
-            style={{width:"100%",padding:"0.5rem 0.75rem",border:"1px solid var(--border)",borderRadius:"var(--radius-sm)",fontFamily:"'Geist',sans-serif",fontSize:"0.835rem",background:"var(--bg)",color:"var(--text)"}} />
+            style={{width:"100%",padding:"0.5rem 0.75rem",border:"1px solid var(--border)",borderRadius:"var(--radius-sm)",fontFamily:"var(--font-body)",fontSize:"0.835rem",background:"var(--bg)",color:"var(--text)"}} />
         </div>
 
         <div style={{flex:1}}>

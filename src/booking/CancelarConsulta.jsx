@@ -1,6 +1,22 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { AlertCircle, Info, XCircle, CheckCircle2 } from "lucide-react";
 import { supabase, chamarNotificacao } from "../lib/supabase";
+
+// Selo de status: círculo tonal + ícone SVG (nunca emoji).
+function StatusIcon({ icon, tone }) {
+  const Icon = icon;
+  return (
+    <div style={{
+      width: 56, height: 56, borderRadius: "50%",
+      background: `var(--${tone}-bg)`, color: `var(--${tone})`,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      margin: "0 auto 1rem",
+    }}>
+      <Icon size={26} strokeWidth={2.2} />
+    </div>
+  );
+}
 
 export default function CancelarConsulta() {
   const { id } = useParams();
@@ -59,7 +75,7 @@ export default function CancelarConsulta() {
 
           {etapa === "erro" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>😕</div>
+              <StatusIcon icon={AlertCircle} tone="red" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem"}}>Agendamento não encontrado</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>O link pode ter expirado ou o agendamento já foi removido.</p>
             </div>
@@ -67,7 +83,7 @@ export default function CancelarConsulta() {
 
           {etapa === "ja_cancelado" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>ℹ️</div>
+              <StatusIcon icon={Info} tone="blue" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem"}}>Consulta já cancelada</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Esta consulta já foi cancelada anteriormente.</p>
             </div>
@@ -76,7 +92,7 @@ export default function CancelarConsulta() {
           {etapa === "confirmar" && agendamento && (
             <div className="panel">
               <div style={{textAlign:"center",marginBottom:"1.5rem"}}>
-                <div style={{fontSize:"2rem",marginBottom:"0.75rem"}}>❌</div>
+                <StatusIcon icon={XCircle} tone="red" />
                 <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.4rem",letterSpacing:"-0.02em"}}>Cancelar consulta</h2>
                 <p style={{color:"var(--text-muted)",fontSize:"0.85rem"}}>Tem certeza que deseja cancelar sua consulta?</p>
               </div>
@@ -93,7 +109,7 @@ export default function CancelarConsulta() {
                   Voltar
                 </a>
                 <button onClick={handleCancelar} disabled={loading}
-                  style={{flex:1,background:"var(--red)",color:"white",border:"none",borderRadius:"var(--radius-sm)",padding:"0.625rem 1.25rem",fontFamily:"'Geist',sans-serif",fontSize:"0.875rem",fontWeight:500,cursor:"pointer"}}>
+                  style={{flex:1,background:"var(--red)",color:"white",border:"none",borderRadius:"var(--radius-sm)",padding:"0.625rem 1.25rem",fontFamily:"var(--font-body)",fontSize:"0.875rem",fontWeight:500,cursor:"pointer"}}>
                   {loading ? <span className="btn-loader"/> : "Sim, cancelar consulta"}
                 </button>
               </div>
@@ -102,7 +118,7 @@ export default function CancelarConsulta() {
 
           {etapa === "cancelado" && (
             <div className="panel" style={{textAlign:"center",padding:"2.5rem"}}>
-              <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>✅</div>
+              <StatusIcon icon={CheckCircle2} tone="green" />
               <h2 style={{fontSize:"1.1rem",fontWeight:600,marginBottom:"0.5rem",letterSpacing:"-0.02em"}}>Consulta cancelada</h2>
               <p style={{color:"var(--text-muted)",fontSize:"0.855rem",lineHeight:1.7}}>
                 Sua consulta foi cancelada com sucesso. O estabelecimento foi notificado e o horário foi liberado.
