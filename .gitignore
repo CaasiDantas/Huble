@@ -23,3 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 .env
+# Cache local do CLI do Supabase
+supabase/.temp/

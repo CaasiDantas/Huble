@@ -1,4 +1,9 @@
 
+[functions.resend-email]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/resend-email/index.ts"
+
 [functions.webhook-whatsapp]
 enabled = true
 verify_jwt = true

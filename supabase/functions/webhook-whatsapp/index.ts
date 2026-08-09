@@ -2,11 +2,21 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  // x-application-name vem do global.headers do cliente (src/lib/supabase.js).
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-application-name",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") {
+    const pedidos = req.headers.get("access-control-request-headers");
+    return new Response("ok", {
+      headers: pedidos
+        ? { ...corsHeaders, "Access-Control-Allow-Headers": pedidos }
+        : corsHeaders,
+    });
+  }
 
   try {
     const { agendamento_id, acao } = await req.json();
@@ -33,7 +43,12 @@ Deno.serve(async (req) => {
       const { data: emp } = await supabase.from("empresas").select("email").eq("id", ag.empresa_id).single();
       await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/resend-email`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          // resend-email roda com verify_jwt = true; sem este header a chamada
+          // interna volta 401.
+          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+        },
         body: JSON.stringify({ tipo, agendamento: ag, emailEmpresa: emp?.email }),
       });
     }
